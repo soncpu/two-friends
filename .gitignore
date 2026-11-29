@@ -1,0 +1,17 @@
+# Local-only: never committed (audio + renders + dependencies).
+# Episode voice/mp3/wav files and mixes stay on the build machine;
+# the repo carries code, episode DATA (src/videos/twofriends/episodes/*.ts),
+# the episodes.json manifest, workflows and docs only.
+node_modules/
+out/
+*.mp3
+*.wav
+*.mp4
+ep1/voice/
+ep1/audio/*.wav
+ep1/audio/*.mp3
+pipeline-log.md
+remotion-tmp/
+.DS_Store
+__pycache__/
+*.pyc
