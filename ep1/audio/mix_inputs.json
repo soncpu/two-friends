@@ -1,0 +1,995 @@
+{
+  "lines": [
+    {
+      "file": "bobo_000.mp3",
+      "start": 0.3
+    },
+    {
+      "file": "pip_001.mp3",
+      "start": 3.168
+    },
+    {
+      "file": "bobo_002.mp3",
+      "start": 7.26
+    },
+    {
+      "file": "pip_003.mp3",
+      "start": 8.832
+    },
+    {
+      "file": "bobo_004.mp3",
+      "start": 13.428
+    },
+    {
+      "file": "pip_005.mp3",
+      "start": 16.032
+    },
+    {
+      "file": "bobo_006.mp3",
+      "start": 19.788
+    },
+    {
+      "file": "pip_007.mp3",
+      "start": 23.304
+    },
+    {
+      "file": "bobo_008.mp3",
+      "start": 28.38
+    },
+    {
+      "file": "pip_009.mp3",
+      "start": 33.336
+    },
+    {
+      "file": "bobo_010.mp3",
+      "start": 38.004
+    },
+    {
+      "file": "pip_011.mp3",
+      "start": 44.208
+    },
+    {
+      "file": "bobo_012.mp3",
+      "start": 47.82
+    },
+    {
+      "file": "pip_013.mp3",
+      "start": 53.76
+    },
+    {
+      "file": "bobo_014.mp3",
+      "start": 57.516
+    },
+    {
+      "file": "pip_015.mp3",
+      "start": 62.808
+    },
+    {
+      "file": "bobo_016.mp3",
+      "start": 66.828
+    },
+    {
+      "file": "pip_017.mp3",
+      "start": 73.464
+    },
+    {
+      "file": "bobo_018.mp3",
+      "start": 77.124
+    },
+    {
+      "file": "pip_019.mp3",
+      "start": 82.896
+    },
+    {
+      "file": "bobo_020.mp3",
+      "start": 86.364
+    },
+    {
+      "file": "pip_021.mp3",
+      "start": 92.424
+    },
+    {
+      "file": "bobo_022.mp3",
+      "start": 98.436
+    },
+    {
+      "file": "bobo_023.mp3",
+      "start": 101.328
+    },
+    {
+      "file": "pip_024.mp3",
+      "start": 105.924
+    },
+    {
+      "file": "bobo_025.mp3",
+      "start": 110.16
+    },
+    {
+      "file": "pip_026.mp3",
+      "start": 115.668
+    },
+    {
+      "file": "bobo_027.mp3",
+      "start": 121.656
+    },
+    {
+      "file": "pip_028.mp3",
+      "start": 125.34
+    },
+    {
+      "file": "bobo_029.mp3",
+      "start": 130.968
+    },
+    {
+      "file": "pip_030.mp3",
+      "start": 138.084
+    },
+    {
+      "file": "bobo_031.mp3",
+      "start": 142.368
+    },
+    {
+      "file": "pip_032.mp3",
+      "start": 149.196
+    },
+    {
+      "file": "bobo_033.mp3",
+      "start": 152.928
+    },
+    {
+      "file": "bobo_034.mp3",
+      "start": 166.508
+    },
+    {
+      "file": "pip_035.mp3",
+      "start": 170.192
+    },
+    {
+      "file": "bobo_036.mp3",
+      "start": 176.18
+    },
+    {
+      "file": "pip_037.mp3",
+      "start": 181.28
+    },
+    {
+      "file": "bobo_038.mp3",
+      "start": 186.356
+    },
+    {
+      "file": "pip_039.mp3",
+      "start": 193.568
+    },
+    {
+      "file": "bobo_040.mp3",
+      "start": 198.02
+    },
+    {
+      "file": "bobo_041.mp3",
+      "start": 203.096
+    },
+    {
+      "file": "pip_042.mp3",
+      "start": 207.764
+    },
+    {
+      "file": "bobo_043.mp3",
+      "start": 213.848
+    },
+    {
+      "file": "pip_044.mp3",
+      "start": 219.5
+    },
+    {
+      "file": "bobo_045.mp3",
+      "start": 223.88
+    },
+    {
+      "file": "pip_046.mp3",
+      "start": 230.444
+    },
+    {
+      "file": "bobo_047.mp3",
+      "start": 233.048
+    },
+    {
+      "file": "pip_048.mp3",
+      "start": 237.26
+    },
+    {
+      "file": "bobo_049.mp3",
+      "start": 240.584
+    },
+    {
+      "file": "pip_050.mp3",
+      "start": 244.34
+    },
+    {
+      "file": "bobo_051.mp3",
+      "start": 248.144
+    },
+    {
+      "file": "pip_052.mp3",
+      "start": 250.772
+    },
+    {
+      "file": "bobo_053.mp3",
+      "start": 256.424
+    },
+    {
+      "file": "pip_054.mp3",
+      "start": 263.276
+    },
+    {
+      "file": "bobo_055.mp3",
+      "start": 269.288
+    },
+    {
+      "file": "pip_056.mp3",
+      "start": 276.428
+    },
+    {
+      "file": "bobo_057.mp3",
+      "start": 282.56
+    },
+    {
+      "file": "pip_058.mp3",
+      "start": 286.436
+    },
+    {
+      "file": "bobo_059.mp3",
+      "start": 291.44
+    },
+    {
+      "file": "pip_060.mp3",
+      "start": 297.572
+    },
+    {
+      "file": "bobo_061.mp3",
+      "start": 301.232
+    },
+    {
+      "file": "bobo_062.mp3",
+      "start": 303.692
+    },
+    {
+      "file": "pip_063.mp3",
+      "start": 308.0
+    },
+    {
+      "file": "bobo_064.mp3",
+      "start": 313.148
+    },
+    {
+      "file": "pip_065.mp3",
+      "start": 319.208
+    },
+    {
+      "file": "bobo_066.mp3",
+      "start": 324.644
+    },
+    {
+      "file": "pip_067.mp3",
+      "start": 329.36
+    },
+    {
+      "file": "bobo_068.mp3",
+      "start": 332.684
+    },
+    {
+      "file": "pip_069.mp3",
+      "start": 342.296
+    },
+    {
+      "file": "bobo_070.mp3",
+      "start": 347.036
+    },
+    {
+      "file": "pip_071.mp3",
+      "start": 352.688
+    },
+    {
+      "file": "bobo_072.mp3",
+      "start": 357.908
+    },
+    {
+      "file": "bobo_073.mp3",
+      "start": 371.848
+    },
+    {
+      "file": "pip_074.mp3",
+      "start": 377.068
+    },
+    {
+      "file": "bobo_075.mp3",
+      "start": 381.664
+    },
+    {
+      "file": "pip_076.mp3",
+      "start": 387.388
+    },
+    {
+      "file": "bobo_077.mp3",
+      "start": 390.832
+    },
+    {
+      "file": "pip_078.mp3",
+      "start": 397.444
+    },
+    {
+      "file": "bobo_079.mp3",
+      "start": 402.592
+    },
+    {
+      "file": "pip_080.mp3",
+      "start": 408.868
+    },
+    {
+      "file": "bobo_081.mp3",
+      "start": 412.6
+    },
+    {
+      "file": "pip_082.mp3",
+      "start": 417.868
+    },
+    {
+      "file": "bobo_083.mp3",
+      "start": 422.728
+    },
+    {
+      "file": "pip_084.mp3",
+      "start": 426.244
+    },
+    {
+      "file": "bobo_085.mp3",
+      "start": 431.512
+    },
+    {
+      "file": "pip_086.mp3",
+      "start": 436.228
+    },
+    {
+      "file": "bobo_087.mp3",
+      "start": 440.368
+    },
+    {
+      "file": "pip_088.mp3",
+      "start": 448.204
+    },
+    {
+      "file": "bobo_089.mp3",
+      "start": 453.016
+    },
+    {
+      "file": "pip_090.mp3",
+      "start": 457.228
+    },
+    {
+      "file": "bobo_091.mp3",
+      "start": 461.944
+    },
+    {
+      "file": "pip_092.mp3",
+      "start": 468.172
+    },
+    {
+      "file": "bobo_093.mp3",
+      "start": 473.248
+    },
+    {
+      "file": "pip_094.mp3",
+      "start": 478.06
+    },
+    {
+      "file": "bobo_095.mp3",
+      "start": 481.024
+    },
+    {
+      "file": "pip_096.mp3",
+      "start": 485.668
+    },
+    {
+      "file": "bobo_097.mp3",
+      "start": 490.096
+    },
+    {
+      "file": "pip_098.mp3",
+      "start": 499.492
+    },
+    {
+      "file": "bobo_099.mp3",
+      "start": 504.976
+    },
+    {
+      "file": "pip_100.mp3",
+      "start": 513.916
+    },
+    {
+      "file": "bobo_101.mp3",
+      "start": 519.976
+    },
+    {
+      "file": "pip_102.mp3",
+      "start": 525.004
+    },
+    {
+      "file": "bobo_103.mp3",
+      "start": 530.992
+    },
+    {
+      "file": "pip_104.mp3",
+      "start": 540.964
+    },
+    {
+      "file": "bobo_105.mp3",
+      "start": 545.104
+    },
+    {
+      "file": "pip_106.mp3",
+      "start": 550.036
+    },
+    {
+      "file": "bobo_107.mp3",
+      "start": 553.0
+    },
+    {
+      "file": "pip_108.mp3",
+      "start": 558.484
+    },
+    {
+      "file": "bobo_109.mp3",
+      "start": 560.968
+    },
+    {
+      "file": "pip_110.mp3",
+      "start": 568.516
+    },
+    {
+      "file": "bobo_111.mp3",
+      "start": 573.664
+    },
+    {
+      "file": "pip_112.mp3",
+      "start": 579.676
+    },
+    {
+      "file": "bobo_113.mp3",
+      "start": 585.688
+    },
+    {
+      "file": "bobo_114.mp3",
+      "start": 599.556
+    },
+    {
+      "file": "pip_115.mp3",
+      "start": 604.344
+    },
+    {
+      "file": "bobo_116.mp3",
+      "start": 609.156
+    },
+    {
+      "file": "pip_117.mp3",
+      "start": 612.96
+    },
+    {
+      "file": "bobo_118.mp3",
+      "start": 618.252
+    },
+    {
+      "file": "pip_119.mp3",
+      "start": 625.104
+    },
+    {
+      "file": "bobo_120.mp3",
+      "start": 629.82
+    },
+    {
+      "file": "pip_121.mp3",
+      "start": 634.824
+    },
+    {
+      "file": "bobo_122.mp3",
+      "start": 643.932
+    },
+    {
+      "file": "bobo_123.mp3",
+      "start": 648.096
+    },
+    {
+      "file": "pip_124.mp3",
+      "start": 651.18
+    },
+    {
+      "file": "bobo_125.mp3",
+      "start": 655.272
+    },
+    {
+      "file": "pip_126.mp3",
+      "start": 661.332
+    },
+    {
+      "file": "bobo_127.mp3",
+      "start": 665.76
+    },
+    {
+      "file": "pip_128.mp3",
+      "start": 671.46
+    },
+    {
+      "file": "bobo_129.mp3",
+      "start": 678.504
+    },
+    {
+      "file": "pip_130.mp3",
+      "start": 682.476
+    },
+    {
+      "file": "bobo_131.mp3",
+      "start": 687.576
+    },
+    {
+      "file": "pip_132.mp3",
+      "start": 695.82
+    },
+    {
+      "file": "bobo_133.mp3",
+      "start": 699.912
+    },
+    {
+      "file": "pip_134.mp3",
+      "start": 707.484
+    },
+    {
+      "file": "bobo_135.mp3",
+      "start": 713.328
+    },
+    {
+      "file": "pip_136.mp3",
+      "start": 717.756
+    },
+    {
+      "file": "bobo_137.mp3",
+      "start": 722.832
+    },
+    {
+      "file": "pip_138.mp3",
+      "start": 727.548
+    },
+    {
+      "file": "bobo_139.mp3",
+      "start": 730.704
+    },
+    {
+      "file": "pip_140.mp3",
+      "start": 735.972
+    },
+    {
+      "file": "bobo_141.mp3",
+      "start": 741.768
+    },
+    {
+      "file": "pip_142.mp3",
+      "start": 747.564
+    },
+    {
+      "file": "bobo_143.mp3",
+      "start": 751.704
+    },
+    {
+      "file": "pip_144.mp3",
+      "start": 756.852
+    },
+    {
+      "file": "bobo_145.mp3",
+      "start": 762.864
+    },
+    {
+      "file": "pip_146.mp3",
+      "start": 767.94
+    },
+    {
+      "file": "bobo_147.mp3",
+      "start": 772.008
+    },
+    {
+      "file": "pip_148.mp3",
+      "start": 778.932
+    },
+    {
+      "file": "bobo_149.mp3",
+      "start": 784.416
+    },
+    {
+      "file": "pip_150.mp3",
+      "start": 791.892
+    },
+    {
+      "file": "bobo_151.mp3",
+      "start": 797.256
+    },
+    {
+      "file": "pip_152.mp3",
+      "start": 799.812
+    },
+    {
+      "file": "bobo_153.mp3",
+      "start": 805.512
+    },
+    {
+      "file": "pip_154.mp3",
+      "start": 814.404
+    },
+    {
+      "file": "bobo_155.mp3",
+      "start": 817.872
+    },
+    {
+      "file": "pip_156.mp3",
+      "start": 824.22
+    },
+    {
+      "file": "bobo_157.mp3",
+      "start": 830.784
+    },
+    {
+      "file": "pip_158.mp3",
+      "start": 835.14
+    },
+    {
+      "file": "bobo_159.mp3",
+      "start": 840.432
+    },
+    {
+      "file": "pip_160.mp3",
+      "start": 846.996
+    },
+    {
+      "file": "bobo_161.mp3",
+      "start": 853.416
+    },
+    {
+      "file": "pip_162.mp3",
+      "start": 859.068
+    },
+    {
+      "file": "bobo_163.mp3",
+      "start": 865.632
+    },
+    {
+      "file": "pip_164.mp3",
+      "start": 872.772
+    },
+    {
+      "file": "bobo_165.mp3",
+      "start": 877.92
+    },
+    {
+      "file": "bobo_166.mp3",
+      "start": 891.836
+    },
+    {
+      "file": "pip_167.mp3",
+      "start": 896.0
+    },
+    {
+      "file": "bobo_168.mp3",
+      "start": 899.516
+    },
+    {
+      "file": "pip_169.mp3",
+      "start": 907.832
+    },
+    {
+      "file": "bobo_170.mp3",
+      "start": 912.068
+    },
+    {
+      "file": "pip_171.mp3",
+      "start": 917.48
+    },
+    {
+      "file": "bobo_172.mp3",
+      "start": 924.548
+    },
+    {
+      "file": "pip_173.mp3",
+      "start": 932.168
+    },
+    {
+      "file": "bobo_174.mp3",
+      "start": 936.308
+    },
+    {
+      "file": "pip_175.mp3",
+      "start": 940.4
+    },
+    {
+      "file": "bobo_176.mp3",
+      "start": 943.004
+    },
+    {
+      "file": "pip_177.mp3",
+      "start": 951.608
+    },
+    {
+      "file": "bobo_178.mp3",
+      "start": 956.18
+    },
+    {
+      "file": "pip_179.mp3",
+      "start": 961.664
+    },
+    {
+      "file": "bobo_180.mp3",
+      "start": 967.676
+    },
+    {
+      "file": "pip_181.mp3",
+      "start": 971.504
+    },
+    {
+      "file": "bobo_182.mp3",
+      "start": 976.724
+    },
+    {
+      "file": "pip_183.mp3",
+      "start": 983.024
+    },
+    {
+      "file": "bobo_184.mp3",
+      "start": 988.196
+    },
+    {
+      "file": "pip_185.mp3",
+      "start": 995.408
+    },
+    {
+      "file": "bobo_186.mp3",
+      "start": 1000.364
+    },
+    {
+      "file": "pip_187.mp3",
+      "start": 1008.176
+    },
+    {
+      "file": "bobo_188.mp3",
+      "start": 1012.604
+    },
+    {
+      "file": "pip_189.mp3",
+      "start": 1017.68
+    },
+    {
+      "file": "bobo_190.mp3",
+      "start": 1021.82
+    },
+    {
+      "file": "pip_191.mp3",
+      "start": 1028.048
+    },
+    {
+      "file": "bobo_192.mp3",
+      "start": 1033.7
+    },
+    {
+      "file": "pip_193.mp3",
+      "start": 1042.952
+    },
+    {
+      "file": "bobo_194.mp3",
+      "start": 1047.164
+    },
+    {
+      "file": "pip_195.mp3",
+      "start": 1053.248
+    },
+    {
+      "file": "bobo_196.mp3",
+      "start": 1057.532
+    },
+    {
+      "file": "pip_197.mp3",
+      "start": 1064.168
+    },
+    {
+      "file": "bobo_198.mp3",
+      "start": 1069.748
+    },
+    {
+      "file": "pip_199.mp3",
+      "start": 1074.752
+    },
+    {
+      "file": "bobo_200.mp3",
+      "start": 1079.756
+    },
+    {
+      "file": "pip_201.mp3",
+      "start": 1089.08
+    },
+    {
+      "file": "bobo_202.mp3",
+      "start": 1095.932
+    },
+    {
+      "file": "pip_203.mp3",
+      "start": 1099.664
+    },
+    {
+      "file": "bobo_204.mp3",
+      "start": 1102.436
+    },
+    {
+      "file": "pip_205.mp3",
+      "start": 1109.192
+    },
+    {
+      "file": "bobo_206.mp3",
+      "start": 1114.124
+    },
+    {
+      "file": "pip_207.mp3",
+      "start": 1119.128
+    },
+    {
+      "file": "bobo_208.mp3",
+      "start": 1122.812
+    },
+    {
+      "file": "pip_209.mp3",
+      "start": 1128.464
+    },
+    {
+      "file": "bobo_210.mp3",
+      "start": 1132.22
+    },
+    {
+      "file": "pip_211.mp3",
+      "start": 1138.448
+    },
+    {
+      "file": "bobo_212.mp3",
+      "start": 1146.356
+    },
+    {
+      "file": "pip_213.mp3",
+      "start": 1150.424
+    },
+    {
+      "file": "bobo_214.mp3",
+      "start": 1153.796
+    },
+    {
+      "file": "pip_215.mp3",
+      "start": 1159.28
+    },
+    {
+      "file": "bobo_216.mp3",
+      "start": 1165.484
+    },
+    {
+      "file": "pip_217.mp3",
+      "start": 1171.136
+    },
+    {
+      "file": "bobo_218.mp3",
+      "start": 1176.98
+    },
+    {
+      "file": "pip_219.mp3",
+      "start": 1179.752
+    },
+    {
+      "file": "bobo_220.mp3",
+      "start": 1185.98
+    },
+    {
+      "file": "pip_221.mp3",
+      "start": 1188.944
+    },
+    {
+      "file": "bobo_222.mp3",
+      "start": 1193.588
+    },
+    {
+      "file": "pip_223.mp3",
+      "start": 1195.544
+    },
+    {
+      "file": "bobo_224.mp3",
+      "start": 1202.756
+    },
+    {
+      "file": "pip_225.mp3",
+      "start": 1204.232
+    },
+    {
+      "file": "bobo_226.mp3",
+      "start": 1211.276
+    },
+    {
+      "file": "pip_227.mp3",
+      "start": 1214.384
+    },
+    {
+      "file": "bobo_228.mp3",
+      "start": 1217.348
+    },
+    {
+      "file": "pip_229.mp3",
+      "start": 1220.216
+    },
+    {
+      "file": "bobo_230.mp3",
+      "start": 1224.956
+    },
+    {
+      "file": "pip_231.mp3",
+      "start": 1229.024
+    },
+    {
+      "file": "bobo_232.mp3",
+      "start": 1233.092
+    },
+    {
+      "file": "pip_233.mp3",
+      "start": 1236.416
+    },
+    {
+      "file": "bobo_234.mp3",
+      "start": 1241.9
+    },
+    {
+      "file": "pip_235.mp3",
+      "start": 1244.792
+    },
+    {
+      "file": "bobo_236.mp3",
+      "start": 1251.5
+    },
+    {
+      "file": "pip_237.mp3",
+      "start": 1253.888
+    },
+    {
+      "file": "bobo_238.mp3",
+      "start": 1258.268
+    },
+    {
+      "file": "pip_239.mp3",
+      "start": 1262.552
+    },
+    {
+      "file": "bobo_240.mp3",
+      "start": 1267.34
+    },
+    {
+      "file": "pip_241.mp3",
+      "start": 1272.224
+    }
+  ],
+  "dances": [
+    [
+      156.208,
+      166.208
+    ],
+    [
+      361.548,
+      371.548
+    ],
+    [
+      589.256,
+      599.256
+    ],
+    [
+      881.536,
+      891.536
+    ],
+    [
+      1275.216,
+      1285.216
+    ]
+  ],
+  "total_s": 1285.716
+}

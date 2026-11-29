@@ -1,0 +1,42 @@
+{
+  "duration_s": 1285.716,
+  "total_s": 1285.716,
+  "loudnorm": {
+    "input_i": "-17.24",
+    "input_tp": "-3.07",
+    "input_lra": "5.10",
+    "input_thresh": "-27.46",
+    "output_i": "-15.24",
+    "output_tp": "-1.20",
+    "output_lra": "4.90",
+    "output_thresh": "-25.46",
+    "normalization_type": "dynamic",
+    "target_offset": "0.24"
+  },
+  "rms_per_second_min": 0.0428,
+  "quiet_seconds_below_0.01": [],
+  "lines": 242,
+  "dances": [
+    [
+      156.208,
+      166.208
+    ],
+    [
+      361.548,
+      371.548
+    ],
+    [
+      589.256,
+      599.256
+    ],
+    [
+      881.536,
+      891.536
+    ],
+    [
+      1275.216,
+      1285.216
+    ]
+  ],
+  "bpm": 120.0
+}
