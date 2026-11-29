@@ -70,10 +70,10 @@ export const SHOTS: ShotDef[] = [
 export const XFADE: Record<number, number> = {};
 export const FLASH_AT = 99999;
 
-export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
+export const shotAt = (f: number) => { const S = activeShots(); return S.find((s) => f >= s.a && f < s.b) ?? S[S.length - 1]; };
 /** layers to draw at frame f: base shot, plus the next shot fading in during a crossfade */
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
-  for (const s of SHOTS) {
+  for (const s of activeShots()) {
     const x = XFADE[s.id];
     if (x && f >= s.a - x / 2 && f < s.a + x / 2) return [{ id: s.id - 1, alpha: 1 }, { id: s.id, alpha: (f - (s.a - x / 2) + 1) / (x + 1) }];
   }
@@ -85,8 +85,8 @@ export const bridgeState = (id: number, t: number): BridgeState => ({ bounce: 0,
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
-type Shot = Partial<Cam> & { pos: V3; look: V3 };
-type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot };
+export type Shot = Partial<Cam> & { pos: V3; look: V3 };
+export type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot };
 /** reference camera ease: symmetric smootherstep (attack = release, ~10 f each on a 23 f move) */
 export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
 const mix = (a: Cam, b: Cam, k: number): Cam => ({
@@ -105,17 +105,17 @@ const run = (keys: Key[], f: number) => {
 };
 const T = (f: number) => f / FPS;
 /** push-in factor since f0: the subject grows ~rate per frame */
-const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
+export const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
   const x = Math.max(0, f - f0);
   let s = rate * x;
   if (punch > rate) for (let i = 0; i < Math.min(x, n); i++) s += (punch - rate) * Math.max(0, Math.min(1, (i + 0.5) / 8, (n - i - 0.5) / 8));
   return Math.exp(-s);
 };
 /** dolly push: camera slides toward the look point by factor k */
-const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
+export const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 /** zoom push (camera stays put): tan(fov/2) shrinks by k */
-const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
+export const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 
 // near-left anchorage where the bolt lives, and the free end of the snapped backstay (kept for compatibility)
@@ -126,16 +126,28 @@ export const snapEnd = (snap: number): V3 => {
 };
 
 // ---- framings (f -> camera); friends at z = -72.0, cameras south of them looking north ----
+// Generalized by shot-start frame f0 so episode timelines can reuse them; S1a..S5a
+// below are the 30s sample's framings (f0 = the sample's shot starts), unchanged.
+/** wide two-shot, slow push-in */
+export const framingWide = (f: number, f0: number) => dolly([70, D0 + 2.1, -79.2], [70, D0 + 1.35, -72.0], pushK(f, f0, 0.002), { fov: 42 });
+/** Bobo medium close-up */
+export const framingBobo = (f: number, f0: number) => dolly([68.5, D0 + 1.7, -75.4], [69.35, D0 + 1.5, -72.0], pushK(f, f0, 0.002), { fov: 36 });
+/** Pip medium close-up */
+export const framingPip = (f: number, f0: number) => dolly([71.5, D0 + 1.7, -75.4], [70.65, D0 + 1.5, -72.0], pushK(f, f0, 0.002), { fov: 36 });
+/** medium two-shot */
+export const framingMedium = (f: number, f0: number) => dolly([70, D0 + 2.0, -77.2], [70, D0 + 1.4, -72.0], pushK(f, f0, 0.002), { fov: 40 });
+/** wide dance shot, slow crane up + push as they dance (durF = dance length in frames) */
+export const framingDance = (f: number, f0: number, durF = 300) => { const u = glide((f - f0) / durF); return dolly([70, D0 + 2.5 + 0.5 * u, -79.9], [70, D0 + 1.3, -72.0], pushK(f, f0, 0.0015), { fov: 44 }); };
 // shot 1: wide two-shot, slow push-in on "Hey Pip, guess what I learned?"
-const S1a = (f: number) => dolly([70, D0 + 2.1, -79.2], [70, D0 + 1.35, -72.0], pushK(f, 0, 0.002), { fov: 42 });
+const S1a = (f: number) => framingWide(f, 0);
 // shot 2: Bobo medium close-up for the honey fact
-const S2a = (f: number) => dolly([68.5, D0 + 1.7, -75.4], [69.35, D0 + 1.5, -72.0], pushK(f, 171, 0.002), { fov: 36 });
+const S2a = (f: number) => framingBobo(f, 171);
 // shot 3: Pip medium close-up for the punchline
-const S3a = (f: number) => dolly([71.5, D0 + 1.7, -75.4], [70.65, D0 + 1.5, -72.0], pushK(f, 354, 0.002), { fov: 36 });
+const S3a = (f: number) => framingPip(f, 354);
 // shot 4: medium two-shot for "Then blame the honey. Let's dance..."
-const S4a = (f: number) => dolly([70, D0 + 2.0, -77.2], [70, D0 + 1.4, -72.0], pushK(f, 474, 0.002), { fov: 40 });
+const S4a = (f: number) => framingMedium(f, 474);
 // shot 5: wide dance shot, slow crane up + push as they dance
-const S5a = (f: number) => { const u = glide((f - 600) / 300); return dolly([70, D0 + 2.5 + 0.5 * u, -79.9], [70, D0 + 1.3, -72.0], pushK(f, 600, 0.0015), { fov: 44 }); };
+const S5a = (f: number) => framingDance(f, 600);
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],
@@ -147,11 +159,11 @@ const CAMS: Record<number, Key[]> = {
 
 /** no impact kicks in this short */
 export const kickAt = (t: number) => 0;
-export const camAt = (id: number, f: number): Cam => run(CAMS[id], f);
+export const camAt = (id: number, f: number): Cam => run(activeCams()[id], f);
 /** frame at which the current key's move has finished (for picking billboard views per key, not per frame) */
 export const keyEnd = (id: number, f: number) => {
   let e = 0;
-  for (const k of CAMS[id]) if (f >= k.f) e = k.f + (k.cut ? 0 : k.dur ?? 24);
+  for (const k of activeCams()[id]) if (f >= k.f) e = k.f + (k.cut ? 0 : k.dur ?? 24);
   return Math.max(f, e);
 };
 
@@ -167,8 +179,9 @@ export const DOF: Dof[] = [
   { f: 600, cInf: 0 }, // dance wide: sharp
 ];
 export const dofAt = (f: number) => {
-  let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
-  const d = DOF[i], p = DOF[Math.max(0, i - 1)];
+  const T = activeDof();
+  let i = 0; while (i + 1 < T.length && f >= T[i + 1].f) i++;
+  const d = T[i], p = T[Math.max(0, i - 1)];
   const k = d.dur ? Math.min(1, (f - d.f) / d.dur) : 1;
   return { cInf: p.cInf + (d.cInf - p.cInf) * k, focus: d.focus };
 };
@@ -181,3 +194,33 @@ export const focusAt = (id: number, f: number): V3 => {
 /** near framing objects: none in this short (Kenney GLBs are not in the repo) */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [];
+
+// ---------------- episode timelines (long-video pipeline) ----------------
+// A Timeline is everything that varies per episode: total length, shot list,
+// camera keys, DOF table, dialogue schedule and dance windows. The 30s honey
+// sample is the DEFAULT: when no timeline is active (the TwoFriends
+// composition never calls setActiveTimeline), every accessor below returns the
+// sample's own constants, so the sample renders exactly as before. The
+// EpisodeFriends composition calls setActiveTimeline(buildTimeline(ep)) once
+// per render; each `remotion render` invocation is a fresh process rendering
+// exactly one composition, so the module-level switch is safe.
+export type EpisodeLine = { start: number; end: number; who: "bobo" | "pip"; beat: number; text: string; expr?: "grin" | "laugh" };
+export type Timeline = {
+  totalFrames: number;
+  shots: ShotDef[];
+  cams: Record<number, Key[]>;
+  dof: Dof[];
+  lines: EpisodeLine[];
+  dances: [number, number][];
+  /** shot plan (kind per shot) — debug/verification aid, same order as shots */
+  plan?: { kind: string; a: number; b: number }[];
+};
+let activeTimeline: Timeline | null = null;
+export const setActiveTimeline = (t: Timeline | null) => { activeTimeline = t; };
+export const getActiveTimeline = (): Timeline | null => activeTimeline;
+/** shots of the active timeline, else the sample's SHOTS */
+export const activeShots = (): ShotDef[] => activeTimeline?.shots ?? SHOTS;
+/** camera keys of the active timeline, else the sample's CAMS */
+export const activeCams = (): Record<number, Key[]> => activeTimeline?.cams ?? CAMS;
+/** DOF table of the active timeline, else the sample's DOF */
+export const activeDof = (): Dof[] => activeTimeline?.dof ?? DOF;

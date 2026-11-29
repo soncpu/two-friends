@@ -10,7 +10,7 @@ import {
 } from "./toon";
 import {
   FPS, D0, FILES, ROW_GAP, COUNT, PARK, SHOTS, SNAP, DROP0, DROP1, DROP_H, V3, front, marchPhase, stomp, deckY, dropW, dropU, shapeZ,
-  smooth, clamp01, BridgeState, BOBO_AT, PIP_AT, DANCE_START,
+  smooth, clamp01, BridgeState, BOBO_AT, PIP_AT, DANCE_START, getActiveTimeline, activeShots,
 } from "./story";
 import { LIGHTS } from "./lights";
 import { NOINK } from "./ink";
@@ -240,7 +240,7 @@ const exprMarch = (id: number, t: number, i: number, tau: number): { expr: Expr;
 
 /** the marching column (shots 1-8, 13) */
 const column = (id: number, t: number, b: BridgeState, cam: CamInfo, out: Stage) => {
-  const s = SHOTS[id - 1], tau = s.tau(t);
+  const s = activeShots()[id - 1], tau = s.tau(t);
   const stopT = SNAP + 0.3, walkT = id === 8 ? Math.min(tau, stopT) : tau;
   const F = front(walkT), ph = marchPhase(walkT), st = stomp(tau);
   const falling = id === 8 && tau >= DROP0;
@@ -435,15 +435,24 @@ const LINES: [number, number, "bobo" | "pip"][] = [
   [15.804, 19.572, "bobo"], // "Then blame the honey. Let's dance..."
 ];
 const speakerAt = (t: number): "bobo" | "pip" | null => {
+  const tl = getActiveTimeline();
+  if (tl) {
+    for (const l of tl.lines) if (t >= l.start - 0.07 && t < l.end + 0.05) return l.who;
+    return null;
+  }
   for (const [a, b, who] of LINES) if (t >= a - 0.07 && t < b + 0.05) return who;
   return null;
 };
 /** Bobo + Pip in the park: chatting (stand, facing each other) then dancing (march in step at 120 BPM,
- *  body sway + head tilt + alternating arm pumps, both facing the camera). */
+ *  body sway + head tilt + alternating arm pumps, both facing the camera).
+ *  Episodes may have several dance windows; the sample has exactly one (20.0-29.5 s). */
 const twoFriends = (cam: CamInfo, t: number, out: Stage) => {
-  const dancing = t >= DANCE_START && t < 29.5;
+  const tl = getActiveTimeline();
+  const dances: [number, number][] = tl ? tl.dances : [[DANCE_START, 29.5]];
+  const win = dances.find(([a, b]) => t >= a && t < b - 0.5);
+  const dancing = !!win;
   const spk = speakerAt(t);
-  const beat = (t - DANCE_START) * 2; // 120 BPM = 2 steps/s
+  const beat = win ? (t - win[0]) * 2 : 0; // 120 BPM = 2 steps/s
   const ph = ((beat % 1) + 1) % 1;
   for (const [who, at, i, dir] of [
     ["bobo", BOBO_AT, 1, 1],
@@ -451,6 +460,11 @@ const twoFriends = (cam: CamInfo, t: number, out: Stage) => {
   ] as const) {
     const o = who === "bobo" ? BOBO : PIP;
     const speaking = spk === who;
+    // the speaking line's expression: episodes carry it in the line data;
+    // the honey sample hard-codes Pip's laugh on the punchline at 11.784 s
+    const lineExpr = tl
+      ? tl.lines.find((l) => l.who === who && t >= l.start - 0.07 && t < l.end + 0.05)?.expr
+      : (who === "pip" && t >= 11.784 ? "laugh" : undefined);
     let fo: FrontOpts;
     if (dancing) {
       // march mode steps the legs at the beat; tilt/headTilt sway side to side; wave pumps one arm
@@ -465,7 +479,7 @@ const twoFriends = (cam: CamInfo, t: number, out: Stage) => {
     } else {
       fo = {
         mode: "stand",
-        expr: speaking ? (who === "pip" && t >= 11.784 ? "laugh" : "grin") : (who === "bobo" ? "smile" : "neutral"),
+        expr: speaking ? (lineExpr ?? "grin") : (who === "bobo" ? "smile" : "neutral"),
         tilt: speaking ? dir * 0.03 : 0,
         headTilt: speaking ? dir * 0.04 * Math.sin(t * 1.3) : 0,
         blink: lidAt(t, i), facing: dir as 1 | -1, look: dir as 1 | -1,
@@ -479,7 +493,7 @@ const twoFriends = (cam: CamInfo, t: number, out: Stage) => {
 /** everything with a face in shot `id` at time t: only the two friends, in every shot */
 export const stage = (id: number, t: number, b: BridgeState, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
-  const s = SHOTS[id - 1];
+  const s = activeShots()[id - 1];
   LNAME = s.light;
   findSun(cam, SUN);
   twoFriends(cam, t, out);

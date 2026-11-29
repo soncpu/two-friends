@@ -11,7 +11,7 @@ import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, snapFx, splashFx, creakFx, SIGN_AT, SU_SWING } from "./cast";
-import { FPS, D0, SHOTS, PARK, ANCHOR, SNAP, camAt, bridgeState, deckY, dropW, shapeZ, snapEnd, front, BridgeState, V3, smooth, FOREGROUND, ShotDef } from "./story";
+import { FPS, D0, SHOTS, PARK, ANCHOR, SNAP, camAt, bridgeState, deckY, dropW, shapeZ, snapEnd, front, BridgeState, V3, smooth, FOREGROUND, ShotDef, activeShots } from "./story";
 
 // ---------------- assets ----------------
 const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "tree-high-round", "tree", "plant_bushLarge", "plant_bushDetailed",
@@ -73,7 +73,7 @@ const smokeTex = () => ctex("smoke", 256, 256, (g) => {
 /** every lens position of the film looking at its subject: centre, sides and top of frame (houses there are left out) */
 const sightLines = (): Ray[] => {
   const out: Ray[] = [];
-  for (const s of SHOTS) for (let f = s.a - 8; f < s.b + 8; f += 2) {
+  for (const s of activeShots()) for (let f = s.a - 8; f < s.b + 8; f += 2) {
     const c = camAt(s.id, Math.max(0, f)), o = V(...c.pos), look = V(...c.look);
     const fw = look.clone().sub(o), len = fw.length();
     fw.normalize();
@@ -347,7 +347,7 @@ export class World {
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const t = f / FPS, s = SHOTS[id - 1], tau = s.tau(t), b = bridgeState(id, t), L = LIGHTS[s.light];
+    const t = f / FPS, s = activeShots()[id - 1], tau = s.tau(t), b = bridgeState(id, t), L = LIGHTS[s.light];
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
