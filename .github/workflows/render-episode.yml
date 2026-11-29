@@ -1,0 +1,77 @@
+# render-episode — render ONE 30s segment per job (matrix) of a long episode.
+#
+# A 20-30 min episode is 40-60 segments of 900 frames. Each segment renders
+# in its own job (~1-1.5h, same cost profile as the 30s sample), well inside
+# the 6h per-job limit. Jobs run in parallel (free accounts: 20 concurrent),
+# so a 40-segment episode finishes in ~2 waves, roughly 2-3h wall-clock.
+# Segments upload as one artifact each (retention 2 days); the stitch-episode
+# workflow joins them into a single video. Narration is muxed locally
+# afterwards (see PIPELINE.md) — audio is never committed to this repo.
+#
+# Dispatch: Actions -> render-episode -> Run workflow -> episode + segments.
+#   episode:  ep1, ep2, ... (must exist in episodes.json)
+#   segments: "all" (every segment of the episode) or "0,5,12" (re-render
+#             only failed segments; fail-fast is off so one bad segment
+#             never kills the rest of the matrix)
+name: render-episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode id (must exist in episodes.json)"
+        required: true
+        default: "ep1"
+      segments:
+        description: '"all" or comma-separated indices, e.g. "0,5,12"'
+        required: true
+        default: "all"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          EP='${{ inputs.episode }}'
+          N=$(jq -r --arg ep "$EP" '.[$ep].segments // empty' episodes.json)
+          TF=$(jq -r --arg ep "$EP" '.[$ep].total_frames // empty' episodes.json)
+          if [ -z "$N" ] || [ -z "$TF" ]; then echo "unknown episode '$EP' (not in episodes.json)"; exit 1; fi
+          if [ "${{ inputs.segments }}" = "all" ]; then
+            SEG=$(seq 0 $(( N - 1 )) | jq -R . | jq -s -c 'map(tonumber)')
+          else
+            SEG=$(echo '${{ inputs.segments }}' | jq -R 'split(",") | map(tonumber)')
+          fi
+          echo "episode=$EP segments=$SEG total_frames=$TF"
+          echo "matrix={\"segment\":$SEG}" >> $GITHUB_OUTPUT
+          echo "total_frames=$TF" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Render segment
+        run: |
+          START=$(( ${{ matrix.segment }} * 900 ))
+          END=$(( START + 899 ))
+          LAST=$(( ${{ needs.plan.outputs.total_frames }} - 1 ))
+          if [ "$END" -gt "$LAST" ]; then END=$LAST; fi  # last segment is shorter than 30s
+          echo "rendering frames ${START}-${END}"
+          npx remotion render src/index.ts EpisodeFriends "out/episodes/${{ inputs.episode }}/seg-${{ matrix.segment }}.mp4" --codec h264 --crf 16 --scale 1.0 --frames ${START}-${END} --props '{"episode":"${{ inputs.episode }}"}' --timeout=600000
+        env:
+          GL_MODE: swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-seg-${{ matrix.segment }}
+          path: out/episodes/${{ inputs.episode }}/seg-${{ matrix.segment }}.mp4
+          retention-days: 2

@@ -1,0 +1,57 @@
+# stitch-episode — join one episode's rendered segments into a single video.
+#
+# Run AFTER render-episode finishes (re-run failed segments first with
+# segments="5,12" if any failed). Downloads every `<episode>-seg-N` artifact,
+# concatenates them in order (same codec/resolution, stream copy, no re-encode)
+# and uploads one `<episode>-video-only.mp4` artifact (retention 2 days).
+# The video has NO audio: narration is muxed locally afterwards (see
+# PIPELINE.md) because audio files are never committed to this repo.
+#
+# The job FAILS if the stitched duration is not the episode's total_s from
+# episodes.json, so a missing segment can never slip through silently
+# (note: the last segment is shorter than 30s, so segments x 30s is NOT the
+# expected duration).
+name: stitch-episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode id (must exist in episodes.json)"
+        required: true
+        default: "ep1"
+jobs:
+  stitch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: |
+          EP='${{ inputs.episode }}'
+          N=$(jq -r --arg ep "$EP" '.[$ep].segments // empty' episodes.json)
+          TOTAL_S=$(jq -r --arg ep "$EP" '.[$ep].total_s // empty' episodes.json)
+          if [ -z "$N" ] || [ -z "$TOTAL_S" ]; then echo "unknown episode '$EP' (not in episodes.json)"; exit 1; fi
+          echo "segments=$N" >> $GITHUB_OUTPUT
+          echo "total_s=$TOTAL_S" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.episode }}-seg-*
+          path: segments
+          merge-multiple: true
+      - name: Concatenate segments in order
+        run: |
+          cd segments
+          ls seg-*.mp4 | sort -V | while read -r f; do echo "file '$f'"; done > list.txt
+          COUNT=$(wc -l < list.txt)
+          echo "found $COUNT segment files (expected ${{ steps.meta.outputs.segments }})"
+          [ "$COUNT" -eq "${{ steps.meta.outputs.segments }}" ] || { echo "SEGMENT COUNT MISMATCH"; exit 1; }
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy "${{ inputs.episode }}-video-only.mp4"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "${{ inputs.episode }}-video-only.mp4")
+          EXPECTED=${{ steps.meta.outputs.total_s }}
+          echo "stitched duration: ${DUR}s (expected ${EXPECTED}s; last segment is shorter than 30s)"
+          python3 -c "import sys; d=float('$DUR'); e=float('$EXPECTED'); sys.exit(0 if abs(d-e) < 0.5 else 1)" || { echo "DURATION MISMATCH"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-video-only
+          path: segments/${{ inputs.episode }}-video-only.mp4
+          retention-days: 2
