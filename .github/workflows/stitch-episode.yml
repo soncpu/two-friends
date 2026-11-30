@@ -37,12 +37,20 @@ jobs:
           if [ -z "$N" ] || [ -z "$TOTAL_S" ]; then echo "unknown episode '$EP' (not in episodes.json)"; exit 1; fi
           echo "segments=$N" >> $GITHUB_OUTPUT
           echo "total_s=$TOTAL_S" >> $GITHUB_OUTPUT
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: ${{ inputs.episode }}-seg-*
-          path: segments
-          merge-multiple: true
-          run-id: ${{ inputs.render_run_id }}
+      - name: Download segment artifacts from render run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=46228522921
+          mkdir -p segments
+          curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/soncpu/two-friends/actions/runs/$RUN_ID/artifacts?per_page=100" > /tmp/arts.json
+          jq -r '.artifacts[] | "\(.id) \(.name)"' /tmp/arts.json | while read -r id name; do
+            echo "downloading $name (id $id)"
+            curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/soncpu/two-friends/actions/artifacts/$id/zip" -o "segments/$name.zip"
+            unzip -o -q "segments/$name.zip" -d segments
+            rm "segments/$name.zip"
+          done
+          echo "files in segments:"; ls segments/ | wc -l
       - name: Concatenate segments in order
         run: |
           cd segments
@@ -60,3 +68,73 @@ jobs:
           name: ${{ inputs.episode }}-video-only
           path: segments/${{ inputs.episode }}-video-only.mp4
           retention-days: 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
