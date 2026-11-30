@@ -19,6 +19,10 @@ on:
         description: "Episode id (must exist in episodes.json)"
         required: true
         default: "ep1"
+      render_run_id:
+        description: "Render run id holding the segment artifacts (from render-episode)"
+        required: true
+        default: "46228522921"
 jobs:
   stitch:
     runs-on: ubuntu-latest
@@ -38,6 +42,7 @@ jobs:
           pattern: ${{ inputs.episode }}-seg-*
           path: segments
           merge-multiple: true
+          run-id: ${{ inputs.render_run_id }}
       - name: Concatenate segments in order
         run: |
           cd segments
