@@ -1,0 +1,45 @@
+name: Render Ghost Demo 15s
+
+# Con Ma Nhà Họ Hứa — 2D motion demo (15–20 s, 1920x1080, 496 frames).
+# One dark hallway: Tuan patrols, turns, raises his flashlight; Tieu Lan walks toward
+# the camera and vanishes. Video only — narration-mix.mp3 is muxed locally afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      start_frame:
+        description: "First frame (0-based)"
+        required: false
+        default: "0"
+      frames:
+        description: "Number of frames to render"
+        required: false
+        default: "496"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm ci
+      - name: Render frames
+        env:
+          GL_MODE: swangle
+        run: |
+          npx remotion render src/index.ts GhostDemo out/ghost-demo/video.mp4 \
+            --codec h264 --crf 16 \
+            --frames=${{ github.event.inputs.start_frame }}-$(( ${{ github.event.inputs.start_frame }} + ${{ github.event.inputs.frames }} - 1 ))
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghost-demo-15s
+          path: out/ghost-demo/video.mp4
+          retention-days: 7
