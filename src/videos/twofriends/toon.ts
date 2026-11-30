@@ -59,6 +59,10 @@ export const PARENT: Outfit = { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#5a
 export const BOBO: Outfit = { jacket: "#e8722a", pants: "#2f5f6a", boots: "#5a3b2a", hat: "cap", cap: "#d23b3b", skin: "#f5c9a0", moustache: "#4a3020" };
 // PIP: short, round, deadpan little friend — teal-green jacket, brown trousers, top hat.
 export const PIP: Outfit = { jacket: "#2f8a6a", pants: "#4a3426", boots: INK, hat: "tophat", skin: "#ecd0b6", build: "stout" };
+// TIEU_LAN: ghost girl in a white ao dai, very long black hair covering her face.
+export const TIEU_LAN: Outfit = { jacket: "#f5f2ea", pants: "#f5f2ea", boots: "#e8e2d4", dress: "#f5f2ea", hat: "hair", hair: "#14100e", skin: "#f2e8dc" };
+// TUAN: stocky security guard, dark blue uniform, plain cap (no star, no chest badge).
+export const TUAN: Outfit = { jacket: "#35598a", pants: "#2e3a48", boots: "#1c1a18", hat: "cap", cap: "#35598a", skin: "#e8c39a", build: "stout" }; // no belt: plain guard uniform, not police/military
 export const SKINS = [SKIN, "#f5c9a0", "#ecd0b6", "#c99067"];
 
 export const soldier = (v = 0, extra: Partial<Outfit> = {}): Outfit => {
@@ -428,8 +432,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
-/** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+/** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck); for the flashlight 0 (down) .. 1 (raised, pointing ahead) */
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["flashlight", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -442,6 +446,8 @@ export type FrontOpts = {
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** long black hair falling over the face (ghost veil) */
+  hairVeil?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -449,9 +455,40 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   p.stroke([a, b], w, col);
 };
 
+/** long black hair falling over the face (ghost veil), front view: rounded top merging into the hair cap,
+ *  curtain down past the chin with a wavy bottom edge, strand lines. Drawn AFTER the face so it covers it. */
+const hairVeilFront = (p: Pen, cx: number, cy: number, W: number, H: Blob) => {
+  const u = W / 100, a = H.a, b = H.b;
+  const top = cy - b * 0.7, bot = cy + b * 1.35;
+  const L = cx - a * 0.92, R = cx + a * 0.92;
+  p.poly([
+    [L, cy - b * 0.2], [cx - a * 0.55, top], [cx, top - 0.12 * b], [cx + a * 0.55, top], [R, cy - b * 0.2],
+    [R, bot - 0.25 * b], [cx + a * 0.45, bot], [cx + a * 0.15, bot - 0.28 * b], [cx - a * 0.15, bot - 0.05 * b],
+    [cx - a * 0.5, bot - 0.22 * b], [L, bot - 0.3 * b],
+  ], "#14100e", 2.5 * u);
+  p.stroke([[cx, top + 0.1 * b], [cx + 0.05 * a, bot - 0.3 * b]], 1.6 * u, "#2e2419");
+  p.stroke([[cx - a * 0.45, top + 0.2 * b], [cx - a * 0.4, bot - 0.35 * b]], 1.4 * u, "#2e2419");
+  p.stroke([[cx + a * 0.45, top + 0.2 * b], [cx + a * 0.4, bot - 0.35 * b]], 1.4 * u, "#2e2419");
+};
+
+/** ghost veil, side view (face looks +x): front curtain over the face + back curtain down the shoulders */
+const hairVeilSide = (p: Pen, hx: number, hy: number, W: number, H: Blob) => {
+  const u = W / 100, a = H.a, b = H.b;
+  const top = hy - b * 0.8, bot = hy + b * 1.5;
+  p.poly([
+    [hx + a * 0.1, top], [hx + a * 1.0, top + 0.1 * b], [hx + a * 1.05, bot - 0.3 * b],
+    [hx + a * 0.6, bot], [hx + a * 0.3, bot - 0.25 * b], [hx + a * 0.05, bot - 0.1 * b],
+  ], "#14100e", 2.5 * u);
+  p.poly([
+    [hx - a * 0.9, top + 0.1 * b], [hx - a * 0.2, top], [hx - a * 0.1, bot - 0.2 * b],
+    [hx - a * 0.55, bot - 0.5 * b], [hx - a * 0.95, bot - 0.3 * b],
+  ], "#14100e", 2.5 * u);
+  p.stroke([[hx + a * 0.55, top + 0.2 * b], [hx + a * 0.6, bot - 0.3 * b]], 1.4 * u, "#2e2419");
+};
+
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, hairVeil = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -528,6 +565,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
+    } else if (Array.isArray(prop) && prop[0] === "flashlight") {
+      // flashlight arm: k = 0 hangs at the side, k = 1 raised to shoulder height, pointing ahead
+      const S = sh(1), k = clamp(prop[1], 0, 1);
+      const E = lerp2([tcx + 1.12 * T.a + 4 * u, S[1] + 0.48 * HH], [tcx + 1.08 * T.a + 8 * u, S[1] - 0.08 * HH], k);
+      const Hd = lerp2([tcx + 1.2 * T.a + 6 * u, chin + 1.04 * HH], [tcx + 1.32 * T.a + 16 * u, S[1] + 0.02 * HH], k);
+      arms.push({ pts: [S, E, Hd], front: true });
     } else if (Array.isArray(prop)) {
       const S = sh(1), k = clamp(prop[1], 0, 1);
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
@@ -585,8 +628,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
-      p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
-      p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+      if (prop[0] === "flashlight") {
+        // soft glow, dark body angled ahead, bright lens
+        p.ell(hx + 16 * u, hy - 10 * u, 24 * u, 24 * u, "rgba(255,233,168,0.45)", 0);
+        p.band([[hx - 2 * u, hy + 2 * u], [hx + 20 * u, hy - 12 * u]], "#2a2d33", 9 * u, 1.5 * u, "round");
+        p.ell(hx + 22 * u, hy - 13 * u, 6.5 * u, 6.5 * u, "#ffe9a8", 2 * u);
+      } else {
+        p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
+        p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
+      }
       p.dot(hx, hy, 5.5 * u);
     }
   }
@@ -606,6 +656,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (hairVeil) hairVeilFront(p, 300, hc, W, H);
   p.rot = null;
 };
 
@@ -615,6 +666,8 @@ export type SideOpts = {
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
   hand?: [number, number];
+  /** long black hair falling over the face (ghost veil) */
+  hairVeil?: boolean;
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -630,7 +683,7 @@ const SWING_HIP = 733;
 /** side view facing screen-right; march footfalls land at phase 0 (near foot) and 0.5 (far foot), like the front view.
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
-  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
+  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1, hairVeil = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
@@ -729,6 +782,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  if (hairVeil) hairVeilSide(p, hx, hc, W, H);
   p.rot = null;
 };
 
