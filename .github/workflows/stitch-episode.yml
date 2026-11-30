@@ -51,7 +51,9 @@ jobs:
             rm "segments/$name.zip"
           done
           echo "files in segments:"; ls segments/ | wc -l
-      - name: Concatenate segments in order
+      - name: Install ffmpeg
+          run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+              - name: Concatenate segments in order
         run: |
           cd segments
           ls seg-*.mp4 | sort -V | while read -r f; do echo "file '$f'"; done > list.txt
